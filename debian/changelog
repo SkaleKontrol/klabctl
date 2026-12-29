@@ -1,3 +1,9 @@
+klabctl (0.2.0) noble; urgency=medium
+
+  * Default Kubernetes minor is 1.38. Targeted minors are 1.36, 1.37, and 1.38.
+
+ -- Umesh G <gaikwadumesh123@gmail.com>  Tue, 29 Dec 2026 15:31:04 +0530
+
 klabctl (0.1.0) resolute; urgency=medium
 
   * Initial release.

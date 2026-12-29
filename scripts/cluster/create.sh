@@ -16,10 +16,10 @@ CP1=""
 # Default minor installs the newest patch from that pkgs.k8s.io stable repo.
 # Supported minors track upstream patch support: https://kubernetes.io/releases/
 # When this window changes, follow RELEASING.md (README and CHANGELOG move with it).
-K8S_VERSION="1.36"
+K8S_VERSION="1.38"
 K8S_MINOR=""
 K8S_PACKAGE_SPEC=""
-K8S_SUPPORTED_MINORS="1.35 1.36 1.37"
+K8S_SUPPORTED_MINORS="1.36 1.37 1.38"
 # Multipass catalog: bare "26.04" can hit flaky simplestreams ("Remote \"\" is unknown"); prefer explicit image.
 UBUNTU_RELEASE="${UBUNTU_RELEASE:-26.04}"
 MULTIPASS_IMAGE="${MULTIPASS_IMAGE:-}"
@@ -63,14 +63,14 @@ validate_size_arg() {
   fi
 }
 
-# Accept 1.36, v1.36, 1.36.5, or v1.36.5.
+# Accept 1.38, v1.38, 1.38.0, or v1.38.0.
 # A minor installs the newest patch. A patch pins kubelet/kubeadm/kubectl to that release.
 normalize_k8s_version() {
   local raw="${1#v}"
   if [[ ! "$raw" =~ ^1\.([0-9]+)(\.([0-9]+))?$ ]]; then
     echo "Invalid Kubernetes version '$1'."
-    echo "Use a minor (1.36) or a patch (1.36.5). A leading v is optional."
-    echo "Targeted minors: v1.35, v1.36, and v1.37."
+    echo "Use a minor (1.38) or a patch (1.38.0). A leading v is optional."
+    echo "Targeted minors: v1.36, v1.37, and v1.38."
     exit 1
   fi
   local patch="${BASH_REMATCH[3]:-}"
@@ -85,7 +85,7 @@ normalize_k8s_version() {
 
   local supported=" ${K8S_SUPPORTED_MINORS} "
   if [[ "$supported" != *" ${K8S_MINOR} "* ]]; then
-    echo "Warning: this repo targets Kubernetes v1.35, v1.36, and v1.37."
+    echo "Warning: this repo targets Kubernetes v1.36, v1.37, and v1.38."
     echo "You asked for v${K8S_MINOR}. Install continues when that minor still has a pkgs.k8s.io stable repository."
   fi
 }
@@ -153,8 +153,8 @@ Examples:
   klabctl create k8s
   klabctl create <cluster-name>
   klabctl create <cluster-name> --control-planes 3 --workers 2
-  klabctl create <cluster-name> --k8s-version 1.35
-  klabctl create <cluster-name> --k8s-version 1.36.5
+  klabctl create <cluster-name> --k8s-version 1.37
+  klabctl create <cluster-name> --k8s-version 1.38.0
   klabctl create <cluster-name> --cp-cpus 4 --cp-memory 4G --cp-disk 30G --worker-cpus 2 --worker-memory 4G --worker-disk 30G
 EOF
 }

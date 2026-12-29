@@ -19,9 +19,9 @@ The project starts at `0.1.0`. While the major version is 0, a minor may still c
 
 Check [Kubernetes releases](https://kubernetes.io/releases/) when cutting a minor.
 
-- Targeted minors are the three upstream patch-supported releases. Today that is `1.35`, `1.36`, and `1.37` (`K8S_SUPPORTED_MINORS` in [`scripts/cluster/create.sh`](scripts/cluster/create.sh)).
-- The default is the middle of that window (newest minus one). Today that is `1.36`, so the newest minor stays available through `--k8s-version` before it becomes the default.
-- When Kubernetes publishes the next minor, the following klabctl minor adds it, drops the minor that has reached end of life, and slides the default up by one.
+- Targeted minors are the three most recent upstream-maintained releases. Today that is `1.36`, `1.37`, and `1.38` (`K8S_SUPPORTED_MINORS` in [`scripts/cluster/create.sh`](scripts/cluster/create.sh)).
+- The default is the newest minor in that window. Today that is `1.38`. Older minors in the window stay available through `--k8s-version`.
+- When Kubernetes publishes the next minor, the following klabctl minor adds it, drops the oldest minor in the window, and makes the new minor the default.
 - Patch releases of klabctl do not change those numbers.
 
 Move these together:
@@ -29,6 +29,8 @@ Move these together:
 - `K8S_VERSION` and `K8S_SUPPORTED_MINORS` in [`scripts/cluster/create.sh`](scripts/cluster/create.sh)
 - The Kubernetes version section and create help text in [`README.md`](README.md)
 - The usage text in [`klabctl.sh`](klabctl.sh) that names the default and targeted minors
+- The install, create, and Kubernetes versions sections in [`docs/index.html`](docs/index.html)
+- The package description in [`debian/control`](debian/control)
 - The changelog entry for that release
 
 ## Ubuntu series

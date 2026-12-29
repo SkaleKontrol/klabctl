@@ -33,7 +33,7 @@ Usage:
 Commands:
   list                   List clusters created by naming convention.
   nodes [cluster-name]   List cluster nodes (or all nodes when omitted).
-  create <cluster-name>  Create cluster (default Kubernetes v1.36).
+  create <cluster-name>  Create cluster (default Kubernetes v1.38).
   shell <cluster-name>   Open shell in a node (default: <cluster-name>-cp1).
   start <cluster-name>   Start one cluster's VMs only.
   stop <cluster-name>    Stop one cluster's VMs only.
@@ -42,8 +42,8 @@ Commands:
   version                Print the klabctl version.
 
 Options:
-  --k8s-version VER    Kubernetes minor (1.36) or patch (1.36.5). Default: 1.36.
-                       Targeted minors: 1.35, 1.36, 1.37. A leading v is optional.
+  --k8s-version VER    Kubernetes minor (1.38) or patch (1.38.0). Default: 1.38.
+                       Targeted minors: 1.36, 1.37, 1.38. A leading v is optional.
   --yes                Skip delete confirmation prompt.
   --purge              Run `multipass purge` after delete.
 
@@ -52,8 +52,8 @@ Examples:
   klabctl nodes
   klabctl nodes <cluster-name>
   klabctl create <cluster-name> --control-planes 3 --workers 2
-  klabctl create <cluster-name> --k8s-version 1.35
-  klabctl create <cluster-name> --k8s-version 1.36.5
+  klabctl create <cluster-name> --k8s-version 1.37
+  klabctl create <cluster-name> --k8s-version 1.38.0
   klabctl shell <cluster-name>
   klabctl shell <cluster-name> <cluster-name>-worker1
   klabctl start <cluster-name>

@@ -175,7 +175,7 @@
 <span class="prompt">sudo</span> add-apt-repository --yes ppa:skalekontrol/klabctl
 <span class="prompt">sudo</span> apt update
 <span class="prompt">sudo</span> apt install klabctl</pre>
-      <p class="sub">Install <a href="https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/">kubectl on the host</a> before <code>kubectl get nodes</code>. For the default 1.36 cluster, host kubectl 1.35, 1.36, or 1.37 is in range.</p>
+      <p class="sub">Install <a href="https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/">kubectl on the host</a> before <code>kubectl get nodes</code>. For the default 1.38 cluster, host kubectl 1.37 or 1.38 is in range.</p>
     </section>
 
     <section id="commands">
@@ -208,7 +208,7 @@ klabctl nodes k8s</pre>
 
       <div class="command" id="cmd-create">
         <h3>Create a cluster</h3>
-        <p>The default lab is one control plane and one worker, Kubernetes 1.36, 2 vCPU, 4G RAM, and 10G disk on each node. Host <code>kubectl</code> needs to be installed. Create writes <code>kubeconfig-k8s.yaml</code>, merges it into <code>~/.kube/config</code>, and switches the current context to <code>k8s</code>.</p>
+        <p>The default lab is one control plane and one worker, Kubernetes 1.38, 2 vCPU, 4G RAM, and 10G disk on each node. Host <code>kubectl</code> needs to be installed. Create writes <code>kubeconfig-k8s.yaml</code>, merges it into <code>~/.kube/config</code>, and switches the current context to <code>k8s</code>.</p>
         <pre><span class="comment"># Default lab</span>
 klabctl create k8s
 
@@ -275,12 +275,12 @@ klabctl help</pre>
           <tr><th>Setting</th><th>Value</th></tr>
         </thead>
         <tbody>
-          <tr><td>Default</td><td>1.36, newest patch</td></tr>
-          <tr><td>Targeted minors</td><td>1.35, 1.36, 1.37</td></tr>
+          <tr><td>Default</td><td>1.38, newest patch</td></tr>
+          <tr><td>Targeted minors</td><td>1.36, 1.37, 1.38</td></tr>
         </tbody>
       </table>
-      <pre>klabctl create lab --k8s-version 1.35
-klabctl create lab --k8s-version 1.36.5</pre>
+      <pre>klabctl create lab --k8s-version 1.37
+klabctl create lab --k8s-version 1.38.0</pre>
     </section>
   </main>
 
